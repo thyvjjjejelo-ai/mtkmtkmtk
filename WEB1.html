@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logaritma Yayyyy!</title>
+
+    <!-- Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Fredoka:wght@400;600&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-image: url(pinkpink.jpg);
+            background-size: cover;
+            font-family: "Poppins", sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .book {
+            width: 700px;
+            height: 500px;
+            position: relative;
+            perspective: 2500px;
+            background: #fff7fc;
+            border-radius: 18px;
+            overflow: visible;
+            padding: 10px;
+        }
+        .spine {
+            position: absolute;
+            left: -40px;
+            top: 0;
+            width: 40px;
+            height: 100%;
+            border-radius: 16px;
+            background: linear-gradient(90deg, #ffd1e8 0%, #ff72b6 50%, #ffd1e8 100%);
+            box-shadow: inset 0 0 20px rgba(255, 140, 190, 0.6),
+                inset 4px 0 15px rgba(255, 255, 255, 0.6),
+                0 0 20px rgba(255, 120, 180, 0.5),
+                0 8px 20px rgba(0, 0, 0, 0.18);
+            transition: 0.4s ease;
+            cursor: pointer;
+        }
+
+        .spine:hover {
+            transform: scale(1.04) rotateY(8deg);
+            background: linear-gradient(90deg, #ffe4f2 0%, #ff6fba 50%, #ffe4f2 100%);
+        }
+
+        .rings {
+            position: absolute;
+            left: -85px;
+            top: 35px;
+            height: calc(100% - 70px);
+            width: 70px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            pointer-events: none;
+        }
+
+        .ring {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            pointer-events: auto;
+            background: radial-gradient(circle at 30% 30%, #ffffff 5%, #fce5f1 25%, #e7b2ce 55%, #cf7aa5 75%, #ffffff 100%);
+            box-shadow: inset -4px -4px 12px rgba(255, 200, 230, 0.9),
+                inset 4px 4px 12px rgba(190, 80, 130, 0.85),
+                0 0 12px rgba(0, 0, 0, 0.18),
+                0 5px 8px rgba(0, 0, 0, 0.15);
+            border: 2px solid rgba(255, 160, 210, 0.9);
+            transition: transform 0.35s ease, box-shadow 0.35s ease, background 0.4s ease;
+        }
+
+        .ring::before {
+            content: "";
+            position: absolute;
+            inset: 5px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.1));
+            filter: blur(2px);
+        }
+
+        .ring::after {
+            content: "";
+            position: absolute;
+            inset: 12px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(0, 0, 0, 0.25) 10%, rgba(0, 0, 0, 0.15) 40%, transparent 70%);
+            filter: blur(1px);
+        }
+
+        .ring:hover {
+            transform: scale(1.15) rotate(4deg);
+            background: radial-gradient(circle at 20% 20%, #ffffff 5%, #ffe4f4 20%, #f4b4d2 45%, #d97fa8 70%, #ffffff 100%);
+            box-shadow: inset -3px -3px 12px rgba(255, 200, 230, 0.8),
+                inset 3px 3px 12px rgba(190, 80, 130, 0.75),
+                0 0 15px rgba(0, 0, 0, 0.2),
+                0 6px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .page {
+            width: 100%;
+            height: 100%;
+            background: #fffefc;
+            position: absolute;
+            transform-origin: left;
+            transition: transform 0.8s cubic-bezier(0.4, 0.2, 0.2, 1), left 0.8s cubic-bezier(0.4, 0.2, 0.2, 1);
+            border-radius: 12px;
+            padding-left: 60px;
+            box-shadow: 0 0 12px rgba(0, 0, 0, 0.12), inset 0 0 8px rgba(0, 0, 0, 0.04);
+            cursor: pointer;
+            overflow: hidden;
+            left: 0;
+        }
+
+        .page::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent 95%, rgba(0, 0, 0, 0.08) 96%) 0 0 / 100% 35px;
+            pointer-events: none;
+        }
+
+        .page.flipped {
+            transform: rotateY(-180deg);
+            left: -20px;
+            box-shadow: -12px 16px 28px rgba(0, 0, 0, 0.35);
+            z-index: 0;
+        }
+        .cover {
+            z-index: 6;
+            background: #fff;
+            cursor: pointer;
+        }
+
+        .cover-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.5s ease;
+        }
+
+        .cover-img:hover {
+            transform: scale(1.03);
+        }
+
+        .content {
+            padding: 10px 10px;
+            font-size: 1.125rem;
+            line-height: 1.8;
+            color: #333;
+            font-family: 'Poppins', sans-serif;
+            background-color: #fafafa;
+            border-radius: 10px;
+        }
+
+        .content h1 {
+            font-family: "Fredoka", sans-serif;
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            line-height: 1.25;
+            letter-spacing: 0.5px;
+            color: rgb(157, 18, 78);
+            background-color: #ffd1ed;
+            padding: 4px 4px 4px 4px;
+            text-align: center;
+            transition: transform 0.25s ease, text-shadow 0.25s ease;
+        }
+
+        .content h1:hover {
+            transform: translateY(-2px);
+            text-shadow: 0 4px 12px rgba(255, 90, 170, 0.35);
+        }
+
+        .content p {
+            font-family: "Poppins", sans-serif;
+            font-size: 1.15rem;
+            padding: 12px 14px;
+            font-weight: 500;
+            border-left: 5px solid #ff7fb3;
+            background: #fff7fc;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.07);
+            line-height: 1.65;
+            letter-spacing: 0.2px;
+            transition: background 0.2s ease;
+        }
+
+        .content p:hover {
+            background: #ffedf8;
+        }
+
+        .content ul {
+            margin-left: 1.5rem;
+            list-style: disc;
+            padding-left: 0;
+        }
+
+        .content ul li {
+            margin-bottom: 0.8rem;
+            transition: color 0.3s;
+        }
+
+        .content ul li:hover {
+            color: #ff6fa8;
+        }
+        .buttons {
+            position: absolute;
+            top: -70px;
+            width: 100%;
+            text-align: center;
+
+        }
+
+        button {
+            padding: 14px 40px;
+            font-size: 25px;
+            background: linear-gradient(135deg, #dff9f5, #9ee7da);
+            border: none;
+            font-family: "Fredoka", sans-serif;
+            border-radius: 50px;
+
+            color: #257a6d;
+            font-weight: 700;
+            cursor: pointer;
+
+            transition: all 0.3s ease;
+            box-shadow:
+                0 4px 12px rgba(0, 0, 0, 0.15),
+                0 0 0 6px rgba(255, 255, 255, 0.7);
+        }
+
+        button:hover {
+            background: linear-gradient(135deg, #aef0e5, #72d8c8);
+            transform: translateY(-5px) scale(1.08);
+            box-shadow:
+                0 6px 18px rgba(0, 0, 0, 0.22),
+                0 0 0 8px rgba(255, 255, 255, 0.9);
+        }
+
+        button:active {
+            transform: translateY(-2px) scale(0.97);
+            box-shadow:
+                0 3px 10px rgba(0, 0, 0, 0.2),
+                0 0 0 5px rgba(255, 255, 255, 0.7);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="intro-cloud">
+        <p><strong> Tolong ctrl + hingga 50%
+            HII FRIENDS dan Bu Berlinda!,</strong> perkenalkan kami dari Kelompok 2! Kami  menyiapkan buku panduan super ringkas yang menjadi
+            kunci kemenanganmu! Setiap kartu tantangan berisi soal logaritma dan percaya deh
+            buku mini ini akan menjadi <strong>penolong darurat</strong> saat otak mulai nge-lag!</p>
+
+        <p>Di dalamnya terdapat definisi penting dan sifat-sifat logaritma yang wajib kamu kuasai. Gunakan sebagai
+            referensi cepat, jawab setiap soal dengan percaya diri dan raih kemenangan! Ayo mulai
+            petualangannya!</p>
+
+        <p><strong>Ayo mulai petualangan seru ini!</strong></p>
+    </div>
+
+    <style>
+        .intro-cloud {
+    background: #ffe6f2; 
+    padding: 30px;
+    color: rgb(134, 14, 70);
+    width: 300px;
+    margin-right: 130px;
+    margin-left: 100px;
+
+    border-radius: 22px;
+    border: 2px dashed #ffb3d9; 
+
+    box-shadow:
+        0 10px 20px rgba(255, 182, 193, 0.25),
+        0 0 0 8px rgba(255, 255, 255, 0.9);
+
+    font-family: "Poppins", sans-serif;
+    font-size: 1.12em;
+    line-height: 1.6em;
+    text-align: center;
+
+    position: relative;
+    animation: floaty 3s ease-in-out infinite;
+}
+
+.intro-cloud::before {
+    content: "";
+    width: 90px;
+    height: 26px;
+    background: repeating-linear-gradient(
+        -45deg,
+        #ffd9ec,
+        #ffd9ec 8px,
+        #ffeefa 8px,
+        #ffeefa 16px
+    );
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%) rotate(2deg);
+    opacity: 0.85;
+    border-radius: 6px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+@keyframes floaty {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-7px); }
+}
+</STYLE>
+
+    <div class="book">
+        <div class="spine"></div>
+        <div class="rings">
+            <div class="ring"></div>
+            <div class="ring"></div>
+            <div class="ring"></div>
+            <div class="ring"></div>
+            <div class="ring"></div>
+        </div>
+
+        <!-- COVER PAGE -->
+        <div class="page cover" style="z-index:8;" onclick="flipPage(1)">
+            <img src="log2_25×log3_8×log5_9.png" class="cover-img">
+        </div>
+
+        <!-- PAGE 1 -->
+        <div class="page" style="z-index:7;" onclick="flipPage(2)">
+            <div class="content">
+                <h1>Hey! Apakah kamu tau?🧮📚</h1>
+                <p><strong>Logaritma</strong> adalah konsep matematika 📐 yang merupakan <strong>invers</strong> dari
+                    <strong>eksponen</strong>.
+                    Jika eksponen bertanya “berapa hasil dari suatu bilangan ketika dipangkatkan?” 🤔,
+                    maka <strong>logaritma</strong> menanyakan “pangkat berapa suatu bilangan harus dinaikkan agar
+                    menghasilkan nilai
+                    tertentu?”.
+                </p>
+
+                <p>Konsep ini diperkenalkan oleh <strong>John Napier 🧑‍🏫</strong> dan sangat penting dalam berbagai
+                    bidang sains
+                    karena mempermudah perhitungan yang melibatkan <strong>pertumbuhan atau perubahan eksponensial
+                        📈🔥</strong>.
+                </p>
+                <p><strong>Contoh:</strong> Tentukan nilai <em>x</em> dari <sup>2</sup><strong>log 32 = x</strong>
+                Jawaban:</strong> x = 5</p>
+
+            </div>
+        </div>
+
+        <!-- PAGE 2 -->
+        <div class="page" style="z-index:6;" onclick="flipPage(3)">
+            <div class="content">
+                <h1>Manfaat Logaritma 🎲📚</h1>
+                <p>Permainan <strong>logaritma 📐</strong> yang kami rancang 
+                    memiliki keterkaitan yang jelas.
+                    Dalam kehidupan sehari-hari, <strong>logaritma</strong> sering digunakan sebagai konsep pengukur,
+                    misalnya seperti mengukur <strong>kekuatan gempa 🌍</strong> (Skala Richter), <strong>tingkat
+                        kebisingan 🔊</strong> (Desibel), dan <strong>skala pH 🧪</strong> dalam kelarutan.
+                    Tanpa disadari banyak orang, <strong>logaritma</strong> memiliki peran penting karena bisa dipakai
+                    untuk banyak hal.</p>
+                <p>Oleh karena itu, kelompok kami membuat permainan <strong>ular tangga 🐍</strong> yang berkolaborasi
+                    dengan <strong>logaritma</strong>.
+                    Permainan ini dilengkapi dengan kartu-kartu yang berisikan beberapa pertanyaan
+                    <strong>logaritma</strong> dari level mudah sampai sulit.
+                </p>
+
+                <!-- Kamu bisa tambahkan rumusnya di bawah ini -->
+                <!-- <p>Rumus: M = log(E/E0)</p> -->
+            </div>
+        </div>
+
+
+        <!-- PAGE 3 -->
+        <div class="page" style="z-index:5;" onclick="flipPage(4)">
+            <div class="content">
+                <p>Dengan itu, siapapun yang memainkan permainan ini dapat memahami <strong>konsep dasar logaritm!
+                        📐 Melalui permainan ini, konsep yang awalnya terlihat rumit
+                        dapat dijelaskan secara sederhana dan interaktif, sehingga pemain dapat melihat bagaimana
+                        logaritma
+                        bekerja dalam hubungan bilangan, skala, maupun perbandingan. Pendekatan ini juga membantu
+                        meningkatkan pemahaman intuitif pemain, bukan hanya menghafal rumusnya.</p>
+
+                <p>Contohnya, dalam kehidupan sehari-hari bisa dikaitkan dengan mengukur <strong>kekuatan gempa
+                        🌍</strong> menggunakan Skala Richter. Pengukuran ini digunakan untuk mengukur magnitudo atau
+                    kekuatan gempa bumi secara kuantitatif berdasarkan energi yang dilepas. Berikut ini merupakan
+                    <strong>rumus utama</strong> dari mengukur kekuatan gempa:
+                </p>
+
+            </div>
+        </div>
+
+        <!-- PAGE 4 -->
+        <div class="page" style="z-index:4;" onclick="flipPage(5)">
+            <div class="content">
+                <h1>Contoh Soal Skala Richter🌳⛰️</h1>
+
+                <p>
+                    Sebuah rekaman menunjukkan amplitudo gelombang seismik
+                    <strong>250 kali lebih besar</strong> daripada amplitudo referensi.
+                    Gunakan rumus:
+                <p>
+                    M = log<sub>10</sub> ( A / A<sub>0</sub> )
+                </p>
+
+                <h3>Penyelesaian:</h3>
+                <pre style="background:#f4f4f4; padding:10px; border-radius:6px;">
+M = log₁₀(250)
+250 = 2.5 × 10²
+log₁₀(250) = log₁₀(2.5) + 2
+≈ 0.39794 + 2
+≈ 2.39794
+Jadi, magnitudo ≈ <strong>2.398</strong>
+        </pre>
+            </div>
+        </div>
+        <!-- PAGE 5 -->
+        <div class="page" style="z-index:3;" onclick="flipPage(6)">
+            <div class="content">
+                <p>Selanjutnya, logaritma juga dimanfaatkan untuk mengukur <strong>tingkat kebisingan 🔊</strong>
+                    menggunakan satuan <strong>desibel (dB)</strong>. Pada skala ini, logaritma membantu membandingkan
+                    intensitas
+                    suara dengan ambang pendengaran manusia 👂, sehingga tingkat kebisingan dapat dihitung dengan lebih
+                    sederhana, akurat, dan konsisten.</p>
+
+                <p>Penggunaan logaritma menjadi sangat penting karena intensitas suara di dunia nyata memiliki rentang
+                    yang
+                    <strong>sangat luas</strong>mula dari <strong>bisikan lembut 🤫</strong> hingga <strong>suara mesin
+                        jet ✈️</strong> sehingga skala linear
+                    tidak cukup untuk menggambarkan perbedaannya. Oleh karena itu, desibel menjadi cara yang
+                    <strong>efektif</strong> dan
+                    <strong>praktis</strong> untuk mengukur suara dalam berbagai situasi!
+                </p>
+            </div>
+        </div>
+
+        <!-- PAGE 6 -->
+        <div class="page" style="z-index:2;" onclick="flipPage(7)">
+            <div class="content">
+                <h1>Contoh Soal Desibel 🔊📐</h1>
+
+                <p><strong>Jika level suara</strong> L = 60 dB.
+                    <br>Hitung intensitas <strong>I</strong> (W/m²), ambang referensi
+                    <strong>I₀ = 10⁻¹² W/m²</strong>.
+                </p>
+
+                <h3>Penyelesaian</h3>
+
+                <pre style="background:#f4f4f4; padding:12px; border-radius:8px;">
+I = I₀ · 10^(L/10)
+  = 10⁻¹² · 10^(60/10)
+
+60/10 = 6 → I = 10⁻¹² · 10⁶
+                = 10⁻⁶ W/m²
+        </pre>
+
+                <p><strong>Jawab:</strong> I = 1,0 × 10⁻⁶ W/m².</p>
+            </div>
+        </div>
+        <!-- PAGE 7 -->
+        <div class="page" style="z-index:1;" onclick="flipPage(8)">
+            <div class="content">
+                <h1>Logaritma pada Skala pH 🧪</h1>
+
+                <p>Selain digunakan untuk mengukur kebisingan dan gempa, logaritma juga berperan penting dalam
+                    menentukan <strong>pH larutan</strong>, yaitu ukuran tingkat <strong>keasaman</strong> atau
+                    <strong>kebasaan</strong> suatu larutan. Skala pH membantu kita mengetahui seberapa asam atau basa
+                    sebuah larutan dengan melihat konsentrasi ion hidrogen (H⁺) di dalamnya.
+                </p>
+
+                <p>Pengukuran pH sangat penting pada berbagai bidang, seperti industri makanan 🍜, kesehatan 💊,
+                    kosmetik 💄, hingga pemantauan lingkungan 🌱 untuk memastikan kualitas air dan tanah tetap aman.</p>
+            </div>
+        </div>
+
+        <!-- PAGE 8 -->
+        <div class="page" style="z-index:0;" onclick="flipPage(9)">
+            <div class="content">
+                <h1>Contoh Soal pH Larutan 🧪</h1>
+                <p>Hitung pH larutan <strong>0,010 M HCl</strong>.</p>
+
+                <h3>Penyelesaian:</h3>
+                <p>HCl adalah <strong>asam kuat</strong> sehingga terionisasi sempurna, sehingga:</p>
+
+                <pre style="background:#f4f4f4; padding:12px; border-radius:8px;">
+[H⁺] = 0,010 M
+pH = - log[H⁺]
+pH = - log(0,010)
+Hitung log:
+log(0,010) = log(1) - 2 = 0 - 2 = -2
+Jadi pH = -(-2) = 2
+        </pre>
+
+                <p><strong>Jawaban: pH = 2 ✔️</strong></p>
+            </div>
+        </div>
+        <div class="buttons">
+            <button id="prevBtn">← Sebelumnya</button>
+            <button id="nextBtn">Berikutnya →</button>
+        </div>
+    </div>
+    <script>
+        let pages = document.querySelectorAll(".page");
+        let current = 0;
+
+        function flipPage(index) {
+            if (index === current) return;
+
+            if (index > current) {
+                for (let i = current; i < index; i++) {
+                    pages[i].classList.add("flipped");
+                    pages[i].style.zIndex = pages.length - i;
+                }
+            } else {
+                for (let i = current - 1; i >= index; i--) {
+                    pages[i].classList.remove("flipped");
+                    pages[i].style.zIndex = pages.length - i;
+                }
+            }
+            current = index;
+        }
+
+        // Buttons
+        document.getElementById("nextBtn").addEventListener("click", () => {
+            if (current < pages.length - 1) flipPage(current + 1);
+        });
+        document.getElementById("prevBtn").addEventListener("click", () => {
+            if (current > 0) flipPage(current - 1);
+        });
+
+        // Arrow keys
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "ArrowRight" && current < pages.length - 1) flipPage(current + 1);
+            if (e.key === "ArrowLeft" && current > 0) flipPage(current - 1);
+        });
+    </script>
+<style>
+    .body1{
+        background: #f0f4f8;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        font-family: 'Arial', sans-serif;
+        margin-left: 50px;
+    }
+
+    .scene {
+        width: 150px;
+        height: 150px;
+        perspective: 600px;
+        margin-bottom: 25px;
+    }
+
+    .cube {
+        width: 100%;
+        height: 100%;
+        position: relative;
+        transform-style: preserve-3d;
+        transition: transform 1s ease-out;
+    }
+
+    .cube-face {
+        position: absolute;
+        width: 150px;
+        height: 150px;
+        border-radius: 20px;
+        border: 2px solid #fff;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 50px;
+        font-weight: bold;
+        color: white;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    /* Pink-Magenta gradients for each dice face */
+.front  { 
+    background: linear-gradient(145deg, #ffb6c1, #ff69b4); 
+    transform: rotateY(0deg) translateZ(75px); 
+}
+.back   { 
+    background: linear-gradient(145deg, #ff77a9, #ff1493); 
+    transform: rotateY(180deg) translateZ(75px); 
+}
+.right  { 
+    background: linear-gradient(145deg, #ff8fc1, #ff4da6); 
+    transform: rotateY(90deg) translateZ(75px); 
+}
+.left   { 
+    background: linear-gradient(145deg, #ff99c8, #ff3399); 
+    transform: rotateY(-90deg) translateZ(75px); 
+}
+.top    { 
+    background: linear-gradient(145deg, #ffc0db, #ff66b2); 
+    transform: rotateX(90deg) translateZ(75px); 
+}
+.bottom { 
+    background: linear-gradient(145deg, #ffb3d9, #ff33aa); 
+    transform: rotateX(-90deg) translateZ(75px); 
+}
+
+
+    .button1{
+        padding: 12px 28px;
+        background: #ff6f91;
+        border: none;
+        border-radius: 12px;
+        color: white;
+        font-size: 18px;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    .button1:hover {
+       background: #f8688a;
+    }
+</style>
+</head>
+
+<div class="body1">
+<div class="scene">
+    <div class="cube" id="cube">
+        <div class="cube-face front">1</div>
+        <div class="cube-face back">6</div>
+        <div class="cube-face right">3</div>
+        <div class="cube-face left">4</div>
+        <div class="cube-face top">5</div>
+        <div class="cube-face bottom">2</div>
+    </div>
+</div>
+
+<div class="button1" onclick="rollDice()">ROLL</button>
+
+<script>
+function rollDice() {
+    const cube = document.getElementById("cube");
+    const result = Math.floor(Math.random() * 6) + 1;
+
+    // Fast spin before final stop
+    const randomSpinX = Math.floor(Math.random() * 1080) + 720; 
+    const randomSpinY = Math.floor(Math.random() * 1080) + 720;
+
+    cube.style.transition = "transform 0.4s linear";
+    cube.style.transform = `rotateX(${randomSpinX}deg) rotateY(${randomSpinY}deg)`;
+
+    setTimeout(() => {
+        cube.style.transition = "transform 0.6s ease-out";
+
+        const finalPos = {
+            1: "rotateX(0deg) rotateY(0deg)",
+            2: "rotateX(90deg) rotateY(0deg)",
+            3: "rotateX(0deg) rotateY(-90deg)",
+            4: "rotateX(0deg) rotateY(90deg)",
+            5: "rotateX(-90deg) rotateY(0deg)",
+            6: "rotateX(0deg) rotateY(180deg)"
+        };
+
+        cube.style.transform = finalPos[result];
+    }, 400);
+}
+</script>
+</div>
+
+</body>
+
+</html>
